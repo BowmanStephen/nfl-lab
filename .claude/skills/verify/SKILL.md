@@ -19,9 +19,15 @@ This file only says when to use it and what must hold. Do not copy the procedure
 
 ## What counts as passing
 
+For a change to Markdown alone, reading the rendered file is the proof and the steps below do not apply.
+
+For every other change:
+
 1. `doctor.sh` passes, including `nfl-lab backtest` still printing **48.8%** and **51.0%**.
-2. The journey for the changed feature is driven on the real page or the real CLI verb, and its evidence is saved under the run folder.
+2. The mapped journey for the changed feature is driven and its evidence is saved under the run folder. Site journeys run on the real page. CLI proof is limited to the read-only verbs `helpers/cli.sh` allows (`backtest` and `--help`).
 3. `uv run pytest` passes with no test skipped, weakened or deleted to get there.
+
+A change to a verb that writes (`refresh`, `pick-card`, `line-snapshot`, `report-card`) cannot be proven by running it here. Prove it with tests against fixtures, and say in the report that the live verb was not run.
 
 ## What verification must never do
 
