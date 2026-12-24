@@ -15,7 +15,9 @@ NFL Lab is a public record of one model against the line. A review fails a chang
 
 ## Skip these
 
-CI runs `uv run pytest`, which already covers frozen files, published numbers, display labels and contrast. Do not repeat what it reports.
+CI runs `uv run pytest`, which covers published numbers, display labels and contrast. Do not repeat what it reports.
+
+The tests do **not** prove that frozen files are unchanged. Always read the diff by hand for anything under `output/backtest/` and for committed cards in `output/live/`.
 
 ## How to report
 
